@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ai CCTV Camera - Smart Security Systems & Installation</title>
+    <!-- Font Awesome Icons for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* CSS Reset & Variables */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #0d233a;
+            --secondary-color: #e63946;
+            --accent-color: #00b4d8;
+            --light-bg: #f8f9fa;
+            --dark-text: #2b2d42;
+        }
+
+        body {
+            color: var(--dark-text);
+            line-height: 1.6;
+            background-color: #ffffff;
+        }
+
+        /* Top Bar & Header */
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: bold;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--accent-color);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(13, 35, 58, 0.85), rgba(13, 35, 58, 0.85)), url('https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 5%;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto 30px auto;
+            color: #d1d5db;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 28px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+        }
+
+        .btn-primary {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        .btn-whatsapp {
+            background-color: #25D366;
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            opacity: 0.9;
+        }
+
+        /* Container Standard */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #6c757d;
+            margin-bottom: 40px;
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .service-card {
+            background: white;
+            border: 1px solid #e9ecef;
+            padding: 30px 20px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            border-color: var(--accent-color);
+        }
+
+        .service-card i {
+            font-size: 45px;
+            color: var(--accent-color);
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            margin-bottom: 12px;
+            color: var(--primary-color);
+        }
+
+        /* About Section */
+        .about-section {
+            background-color: var(--light-bg);
+        }
+
+        .about-box {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .leadership {
+            display: flex;
+            gap: 30px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .leader-card {
+            flex: 1;
+            min-width: 250px;
+            background: var(--light-bg);
+            padding: 20px;
+            border-left: 4px solid var(--accent-color);
+            border-radius: 4px;
+        }
+
+        /* Contact Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .info-item i {
+            font-size: 24px;
+            color: var(--secondary-color);
+            margin-top: 5px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .hero h1 {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo"><i class="fa-solid fa-video"></i> Ai <span>CCTV Camera</span></div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <h1>Advanced Security & Surveillance Solutions</h1>
+        <p>आपकी सुरक्षा, हमारी प्राथमिकता। हम प्रोवाइड करते हैं लेटेस्ट AI CCTV इंस्टालेशन, बायोमेट्रिक और नेटवर्क सिक्योरिटी सॉल्यूशंस।</p>
+        <div class="btn-container">
+            <a href="tel:8005050228" class="btn btn-primary"><i class="fa-solid fa-phone"></i> Call Now</a>
+            <a href="https://wa.me/918005050228" class="btn btn-whatsapp" target="_blank"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="container" id="services">
+        <h2 class="section-title">Our Security Services</h2>
+        <p class="section-subtitle">हम आपके घर और बिज़नेस के लिए बेस्ट-इन-क्लास सिक्योरिटी सर्विसेज देते हैं</p>
+
+        <div class="services-grid">
+            <div class="service-card">
+                <i class="fa-solid fa-camera"></i>
+                <h3>CCTV Installation</h3>
+                <p>High-quality CCTV camera setup for homes, offices, and commercial spaces with remote viewing support.</p>
+            </div>
+            <div class="service-card">
+                <i class="fa-solid fa-fingerprint"></i>
+                <h3>Biometric Installation</h3>
+                <p>Advanced biometric attendance and access systems for secure employee tracking and restriction.</p>
+            </div>
+            <div class="service-card">
+                <i class="fa-solid fa-door-closed"></i>
+                <h3>Access Control Systems</h3>
+                <p>Smart card and keypad access control setups to protect unauthorized entry to critical areas.</p>
+            </div>
+            <div class="service-card">
+                <i class="fa-solid fa-network-wired"></i>
+                <h3>IP Camera Installation</h3>
+                <p>High-definition IP Cameras with advanced digital features, night vision, and cloud storage options.</p>
+            </div>
+            <div class="service-card">
+                <i class="fa-solid fa-video"></i>
+                <h3>HD Camera Setup</h3>
+                <p>Crystal clear HD CCTV surveillance installations with wide-angle coverage and long durability.</p>
+            </div>
+            <div class="service-card">
+                <i class="fa-solid fa-wifi"></i>
+                <h3>Mobile Network Installation</h3>
+                <p>Complete network cabling, router configuration, and mobile connectivity setup for security systems.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+        <div class="container">
+            <h2 class="section-title">About Ai CCTV Camera</h2>
+            <div class="about-box">
+                <p><strong>Ai CCTV Camera</strong> एक लीडिंग 'Security System Installation Service' प्रोवाइडर है। हम आपके परिसर को आधुनिक टेक्नोलॉजी और AI-संचालित सर्विलांस सिस्टम से सुरक्षित बनाने का काम करते हैं। हमारी टीम बेहतरीन क्वालिटी, क्विक सर्विस और 24/7 कस्टमर सपोर्ट सुनिश्चित करती है।</p>
+                
+                <div class="leadership">
+                    <div class="leader-card">
+                        <h4>CEO</h4>
+                        <p><strong>Aditi Gautam</strong></p>
+                    </div>
+                    <div class="leader-card">
+                        <h4>Contact Person / Manager</h4>
+                        <p><strong>Asheesh Roy</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="container" id="contact">
+        <h2 class="section-title">Contact Us</h2>
+        <p class="section-subtitle">किसी भी प्रकार के इंक्वायरी या इंस्टालेशन के लिए आज ही संपर्क करें</p>
+
+        <div class="contact-grid">
+            <div class="contact-info">
+                <div class="info-item">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <div>
+                        <h4>Address</h4>
+                        <p>RZp1/45 Gali number 4 Shivram park Nangloi nilothi, Delhi</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fa-solid fa-phone"></i>
+                    <div>
+                        <h4>Phone & WhatsApp</h4>
+                        <p><a href="tel:8005050228" style="color: inherit; text-decoration: none;">+91 8005050228</a></p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fa-solid fa-envelope"></i>
+                    <div>
+                        <h4>Email</h4>
+                        <p><a href="mailto:aicamerasupport@gmail.com" style="color: inherit; text-decoration: none;">aicamerasupport@gmail.com</a></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Call-to-action Banner -->
+            <div style="background: var(--primary-color); color: white; padding: 30px; border-radius: 8px; text-align: center; display: flex; flex-direction: column; justify-content: center; align-items: center;">
+                <h3>सुरक्षा में कोई समझौता नहीं!</h3>
+                <p style="margin: 15px 0;">अपनी प्रॉपर्टी के लिए बेस्ट सिक्योरिटी सोल्यूशंस चुनिए।</p>
+                <a href="https://wa.me/918005050228" class="btn btn-whatsapp" target="_blank"><i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Ai CCTV Camera. All Rights Reserved. | Security System Installation Service</p>
+    </footer>
+
+</body>
+</html>
